@@ -1,0 +1,1286 @@
+/* =========================================
+   GLOBAL & IMPORT FONTS
+========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+body {
+    margin: 0;
+    font-family: 'Montserrat', 'Inter', sans-serif;
+    color: #ffffff;
+    min-height: 100vh;
+    font-size: 16px;
+    background: linear-gradient(135deg, #1e1e2e 0%, #2d2d44 100%);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+/* =========================================
+   SIDEBAR - PREMIUM GLASSMORPHISM
+========================================= */
+.sidebar {
+    width: 280px;
+    height: 100vh;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.7) 0%, rgba(20, 30, 50, 0.9) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-right: 1px solid rgba(0, 191, 255, 0.2);
+    position: fixed;
+    padding: 40px 20px;
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5);
+    overflow-y: auto;
+    box-sizing: border-box;
+    transition: 0.3s ease;
+    z-index: 100;
+}
+
+.sidebar h2 {
+    background: linear-gradient(135deg, #00bfff, #00ffcc);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 38px;
+    font-weight: 900;
+    margin: 0 0 45px 0;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-align: center;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.sidebar li {
+    padding: 16px 20px;
+    cursor: pointer;
+    border-radius: 12px;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    font-weight: 700;
+    font-size: 16px;
+    color: #a0aec0;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.sidebar li:hover {
+    background: rgba(0, 191, 255, 0.1);
+    border-color: rgba(0, 191, 255, 0.3);
+    color: #ffffff;
+    transform: translateX(8px);
+    box-shadow: 0 4px 15px rgba(0, 191, 255, 0.2);
+}
+
+.sidebar li.active {
+    background: linear-gradient(135deg, #00bfff 0%, #007bff 100%);
+    color: #ffffff;
+    font-weight: 800;
+    box-shadow: 0 6px 20px rgba(0, 191, 255, 0.4);
+    border-color: transparent;
+    transform: translateX(8px);
+}
+
+/* =========================================
+   MAIN LAYOUT & TYPOGRAPHY
+========================================= */
+.main-layout {
+    margin-left: 280px;
+    padding: 40px 50px;
+    height: 100vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    font-size: 48px;
+    font-weight: 800;
+    color: #00bfff;
+    text-shadow: 0 2px 8px rgba(0, 191, 255, 0.2);
+    margin: 20px 0;
+    font-family: 'Montserrat', sans-serif;
+}
+
+h2 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #00bfff;
+    margin: 20px 0;
+    font-family: 'Montserrat', sans-serif;
+}
+
+p {
+    font-size: 18px;
+    color: #e0e0e0;
+    line-height: 1.6;
+    font-family: 'Inter', sans-serif;
+}
+
+.page {
+    display: none;
+    width: 100%;
+    max-width: 1000px;
+}
+
+@keyframes pageFadeInUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.page.active {
+    display: block;
+    animation: pageFadeInUp 0.4s ease forwards;
+}
+
+/* =========================================
+   HOME PAGE (STATS & DASHBOARD)
+========================================= */
+#home { text-align: center; }
+#home h1 { font-size: 52px; margin-bottom: 20px; }
+
+.home-img {
+    width: 300px;
+    border-radius: 20px;
+    border: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: 0.3s;
+}
+
+.home-img:hover {
+    transform: scale(1.05);
+}
+
+.stats-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 25px;
+    width: 100%;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.stat-box {
+    background: rgba(0, 191, 255, 0.1);
+    border: 1px solid rgba(0, 191, 255, 0.3);
+    padding: 20px;
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    width: 45%;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.stat-box:hover {
+    transform: translateY(-5px);
+    background: rgba(0, 191, 255, 0.15);
+}
+
+.stat-box h3 {
+    font-size: 14px;
+    margin: 0;
+    color: #b0c4de;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-box p {
+    font-size: 36px;
+    font-weight: 800;
+    color: #00bfff;
+    margin: 10px 0 0 0;
+}
+
+.dashboard {
+    margin-top: 40px;
+    background: rgba(0, 191, 255, 0.1);
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid rgba(0, 191, 255, 0.2);
+    backdrop-filter: blur(10px);
+    width: 100%;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+}
+
+.dashboard h3 {
+    margin-top: 0;
+    color: #00bfff;
+    font-family: 'Montserrat', sans-serif;
+    border-bottom: 1px solid rgba(0, 191, 255, 0.3);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.upcoming-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.1);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    transition: transform 0.3s;
+    font-family: 'Inter', sans-serif;
+}
+
+.upcoming-card:hover {
+    transform: translateX(5px);
+    background: rgba(255,255,255,0.15);
+}
+
+.upcoming-msg {
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.upcoming-time {
+    color: #00bfff;
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.countdown-pill {
+    background: rgba(0, 191, 255, 0.2);
+    border: 1px solid #00bfff;
+    color: #00bfff;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+/* =========================================
+   CALENDAR & CONTROLS
+========================================= */
+#calendarPage { text-align: center; }
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0 30px 0;
+    flex-wrap: wrap;
+}
+
+.header {
+    background: #00bfff;
+    color: #000;
+    padding: 16px 14px;
+    text-align: center;
+    border-radius: 10px;
+    font-weight: 900;
+    font-size: 16px;
+    font-family: 'Montserrat', sans-serif;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    letter-spacing: 1px;
+}
+
+.day {
+    background: rgba(255, 0, 225, 0.901);
+    padding: 18px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    border: 1px solid rgba(0, 255, 26, 0.918);
+    font-weight: 700;
+    font-size: 18px;
+    color: #e7d805;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.day:hover {
+    background: rgba(0, 191, 255, 0.18);
+    border-color: #00bfff;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 191, 255, 0.3);
+}
+
+.day.today {
+    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+    border-color: #ffd700;
+    color: #000;
+    font-weight: 800;
+    box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5);
+}
+
+/* NEW: SPECIAL STYLING FOR SUNDAYS (1ST COLUMN) */
+.calendar > .day:nth-child(7n + 1) {
+    background: #ff3333; /* Bold Red background */
+    border: 3px solid #cc0000; /* THICK darker red border */
+    color: #ffffff; /* White text so it shows clearly */
+}
+
+.calendar > .day:nth-child(7n + 1):hover {
+    background: #cc0000;
+    box-shadow: 0 6px 15px rgba(255, 51, 51, 0.5);
+}
+
+.event {
+    margin-top: 6px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    text-align: left;
+}
+
+/* Changed Remainder Color to Purple to contrast with Bold Red Sundays */
+.event.user-event { background: #8e44ad; color: #fff; } 
+
+.event.holiday {
+    background: #00bfff;
+    color: #000;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 4px rgba(0, 191, 255, 0.4);
+}
+
+/* =========================================
+   FORMS & INPUTS
+========================================= */
+.form {
+    margin-top: 30px;
+    background: rgba(0, 191, 255, 0.1);
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 191, 255, 0.2);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: 0.3s ease;
+}
+
+input, select {
+    padding: 12px 14px;
+    margin: 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 191, 255, 0.3);
+    background: rgba(0, 191, 255, 0.08);
+    color: #ffffff;
+    transition: 0.3s ease;
+    font-size: 15px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+input:focus, select:focus {
+    outline: none;
+    background: rgba(0, 191, 255, 0.15);
+    border-color: #00bfff;
+    box-shadow: 0 0 15px rgba(0, 191, 255, 0.4);
+}
+
+select option {
+    background: #0f1f3f;
+    color: #ffffff;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #00bfff;
+    color: #000;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 15px;
+    transition: 0.3s ease;
+    font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 12px rgba(0, 191, 255, 0.3);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 191, 255, 0.4);
+    background: #00d4ff;
+}
+
+.today-btn {
+    background: linear-gradient(135deg, #f39c12 0%, #d68910 100%);
+    margin-right: 15px;
+    font-weight: 800;
+}
+
+.today-btn:hover { background: linear-gradient(135deg, #d68910 0%, #f39c12 100%); }
+
+/* =========================================
+   REMINDERS SEARCH & LIST CARDS
+========================================= */
+.search-bar {
+    width: 100%;
+    max-width: 650px;
+    padding: 15px 20px;
+    font-size: 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 191, 255, 0.4);
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.search-bar::placeholder { color: rgba(255, 255, 255, 0.7); }
+
+#chat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 0 40px 0;
+    gap: 18px;
+    width: 100%;
+}
+
+.reminder-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 650px;
+    padding: 20px 25px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    animation: fadeIn 0.4s ease;
+}
+
+.reminder-card:hover {
+    transform: translateY(-4px);
+    border-color: #00bfff;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.reminder-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+}
+
+.reminder-info .msg {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 0.5px;
+}
+
+.reminder-info .time {
+    font-size: 14px;
+    color: #b0c4de;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+}
+
+.card-buttons { display: flex; gap: 10px; }
+
+.delete-btn {
+    background: linear-gradient(135deg, #ff4757 0%, #ff6348 100%);
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+    margin: 0;
+}
+
+.delete-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 71, 87, 0.5);
+    background: linear-gradient(135deg, #ff6348 0%, #ff4757 100%);
+}
+
+.edit-btn {
+    background: linear-gradient(135deg, #00bfff 0%, #007bff 100%);
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 191, 255, 0.3);
+    margin: 0;
+}
+
+.edit-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 191, 255, 0.5);
+    background: linear-gradient(135deg, #007bff 0%, #00bfff 100%);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   MODALS, TOASTS & ALARMS
+========================================= */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid #00bfff;
+    padding: 35px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 450px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+    width: 100%;
+    justify-content: center;
+}
+
+#toast-container {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.toast {
+    background: rgba(0, 191, 255, 0.9);
+    color: white;
+    padding: 16px 24px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    backdrop-filter: blur(8px);
+    border-left: 5px solid #ffffff;
+    animation: slideInRight 0.4s cubic-bezier(0.25, 0.8, 0.25, 1) forwards, fadeOut 0.4s ease 2.6s forwards;
+}
+
+.toast.error { background: rgba(255, 71, 87, 0.9); }
+.toast.info { background: rgba(46, 204, 113, 0.9); }
+
+@keyframes slideInRight {
+    from { transform: translateX(120%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+@keyframes fadeOut {
+    to { opacity: 0; transform: translateY(-10px); }
+}
+
+.alarm-popup {
+    display: none;
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #ff3333 0%, #ff5555 100%);
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(255, 51, 51, 0.5);
+    text-align: center;
+    z-index: 1000;
+    border: 1px solid #ff6666;
+    flex-direction: column;
+}
+.alarm-popup h2 { margin-top: 0; color: #fff; }
+/* =========================================
+   SETTINGS PAGE
+========================================= */
+#settings { text-align: center; }
+
+.settings-container {
+    background: rgba(0, 191, 255, 0.1);
+    padding: 35px;
+    border-radius: 12px;
+    max-width: 500px;
+    margin: 0 auto;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(0, 191, 255, 0.2);
+    transition: 0.3s ease;
+}
+
+.setting-item {
+    margin-bottom: 20px;
+    padding: 16px;
+    background: rgba(0, 191, 255, 0.08);
+    border-radius: 8px;
+    border-left: 1px solid #00bfff;
+    text-align: left;
+    transition: 0.3s ease;
+}
+
+.setting-item label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+    font-size: 16px;
+    font-family: 'Montserrat', sans-serif;
+    color: #ffffff;
+}
+
+.settings-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+}
+/* =========================================
+   LIGHT THEME OVERRIDES
+========================================= */
+body.light-mode {
+    background: #f4f7f6;
+    color: #333333;
+}
+body.light-mode #bg-video { display: none; }
+body.light-mode .sidebar
+{
+    background: rgba(255, 255, 255, 0.85);
+    border-right: 1px solid #e2e8f0;
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.05);
+}
+body.light-mode .sidebar h2
+{
+    background: linear-gradient(135deg, #007bff, #00bfff);
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+body.light-mode .sidebar li { color: #4a5568; background: rgba(0, 0, 0, 0.03); }
+body.light-mode .sidebar li:hover { background: #e6f7ff; color: #007bff; border-color: #00bfff; }
+body.light-mode .sidebar li.active { background: linear-gradient(135deg, #007bff 0%, #00bfff 100%); color: #ffffff; }
+body.light-mode h1, body.light-mode h2 { color: #007bff; }
+body.light-mode p { color: #444; }
+body.light-mode input, body.light-mode select {
+    background: #ffffff;
+    color: #333;
+    border: 1px solid #ccc;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+body.light-mode select option { background: #ffffff; color: #333; }
+body.light-mode input::placeholder { color: #888; }
+
+body.light-mode .form, 
+body.light-mode .settings-container, 
+body.light-mode .modal-content,
+body.light-mode .reminder-card {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+body.light-mode .search-bar { background: #ffffff; color: #333; border: 1px solid #ccc; }
+body.light-mode .search-bar::placeholder { color: #888; }
+
+body.light-mode .stat-box { background: rgba(255, 255, 255, 0.8); border-color: #ccc; }
+body.light-mode .stat-box h3 { color: #666; }
+body.light-mode .stat-box p { color: #007bff; }
+
+body.light-mode .dashboard { background: rgba(255, 255, 255, 0.8); border-color: #ddd; }
+body.light-mode .upcoming-card { background: #f1f1f1; color: #333; }
+body.light-mode .upcoming-card:hover { background: #e9e9e9; }
+body.light-mode .countdown-pill { background: #e0f7ff; border-color: #00a2d9; color: #0077a3; }
+
+body.light-mode .reminder-info .msg { color: #222; }
+body.light-mode .reminder-info .time { color: #666; }
+
+body.light-mode .setting-item { background: #f9f9f9; color: #333; border-left: 4px solid #00bfff; }
+body.light-mode .setting-item label { color: #333; }
+
+/* Light mode specific override for Sundays */
+body.light-mode .calendar > .day:nth-child(7n + 1) {
+    background: #ff3333; /* Bold Red */
+    border: 3px solid #cc0000; /* THICK darker red border */
+    color: #ffffff; /* White text so it shows clearly */
+}
+
+/* =========================================
+   LEVEL 6: POWER TOOLS (Snooze, GCal, Theme)
+========================================= */
+/* Google Calendar Export Button */
+.gcal-btn {
+    background: linear-gradient(135deg, #4285F4 0%, #357ae8 100%);
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 4px 15px rgba(66, 133, 244, 0.3);
+    margin: 0;
+}
+.gcal-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(66, 133, 244, 0.5);
+    background: linear-gradient(135deg, #357ae8 0%, #4285F4 100%);
+}
+/* Stop Button Updates */
+.stop-btn {
+    background: linear-gradient(135deg, #ff4757 0%, #ff6348 100%);
+}
+.stop-btn:hover {
+    background: linear-gradient(135deg, #ff6348 0%, #ff4757 100%);
+}
+/* Snooze Button */
+.snooze-btn {
+    background: linear-gradient(135deg, #f39c12 0%, #f1c40f 100%);
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+.snooze-btn:hover {
+    background: linear-gradient(135deg, #f1c40f 0%, #f39c12 100%);
+}
+/* =========================================
+   LEVEL 7: DASHBOARD & WORKFLOW UPGRADES
+========================================= */
+/* 1. Live Digital Clock */
+.live-clock {
+    font-size: 42px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 0 15px rgba(0, 191, 255, 0.8), 0 0 30px rgba(0, 191, 255, 0.4);
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    background: rgba(0, 0, 0, 0.2);
+    display: inline-block;
+    padding: 10px 30px;
+    border-radius: 50px;
+    border: 1px solid rgba(0, 191, 255, 0.3);
+    backdrop-filter: blur(5px);
+}
+body.light-mode .live-clock {
+    color: #007bff;
+    text-shadow: none;
+    background: #e6f7ff;
+    border: 1px solid #b3e6ff;
+}
+/* 2. Floating Action Button (FAB) */
+.fab {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    width: 65px;
+    height: 65px;
+    background: linear-gradient(135deg, #00bfff 0%, #007bff 100%);
+    border-radius: 50%;
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(0, 191, 255, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    z-index: 1000;
+    padding: 0;
+    line-height: 1;
+}
+.fab:hover {
+    transform: scale(1.1) rotate(90deg);
+    box-shadow: 0 12px 35px rgba(0, 191, 255, 0.7);
+}
+/* 3. Priority Borders on Reminders */
+.reminder-card.border-high { border-left: 6px solid #ff4757; }
+.reminder-card.border-med { border-left: 6px solid #f1c40f; }
+.reminder-card.border-low { border-left: 6px solid #2ecc71; }
+.event.prio-high { background: #ff4757; border: 1px solid #ff6b81; }
+.event.prio-med { background: #f39c12; border: 1px solid #f1c40f; }
+.event.prio-low { background: #27ae60; border: 1px solid #2ecc71; }
+/* =========================================
+   EXTRA VISUAL ENHANCEMENTS (NO CODE CHANGE)
+========================================= */
+
+/* Smooth Scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Glow effect for headings */
+h1, h2 {
+    position: relative;
+}
+
+h1::after, h2::after {
+    content: "";
+    display: block;
+    width: 60%;
+    height: 3px;
+    margin: 8px auto 0;
+    background: linear-gradient(90deg, transparent, #00bfff, transparent);
+    border-radius: 10px;
+    opacity: 0.7;
+}
+
+/* Sidebar floating glow */
+.sidebar {
+    box-shadow: 0 0 40px rgba(0, 191, 255, 0.2),
+                10px 0 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Animated gradient border for cards */
+.reminder-card,
+.stat-box,
+.dashboard,
+.form {
+    position: relative;
+    overflow: hidden;
+}
+
+.reminder-card::before,
+.stat-box::before,
+.dashboard::before,
+.form::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(120deg, #00bfff, #00ffcc, #007bff);
+    mask: 
+        linear-gradient(#000 0 0) content-box, 
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+/* Button ripple effect */
+button {
+    position: relative;
+    overflow: hidden;
+}
+
+button::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 0;
+    background: rgba(255,255,255,0.3);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.4s ease, height 0.4s ease;
+}
+
+button:active::after {
+    width: 200px;
+    height: 200px;
+}
+
+/* Calendar day subtle animation */
+.day {
+    transition: all 0.25s ease, box-shadow 0.3s ease;
+}
+
+.day:hover {
+    box-shadow: 0 0 15px rgba(0, 191, 255, 0.6);
+}
+
+/* Floating animation for FAB */
+@keyframes floatFab {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+.fab {
+    animation: floatFab 2.5s ease-in-out infinite;
+}
+
+/* Live clock pulse */
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 10px rgba(0,191,255,0.5); }
+    50% { box-shadow: 0 0 25px rgba(0,191,255,0.9); }
+    100% { box-shadow: 0 0 10px rgba(0,191,255,0.5); }
+}
+
+.live-clock {
+    animation: pulseGlow 2s infinite;
+}
+
+/* Reminder card hover glow */
+.reminder-card:hover {
+    box-shadow: 0 0 25px rgba(0, 191, 255, 0.4);
+}
+
+/* Scrollbar styling (modern UI feel) */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.05);
+}
+::-webkit-scrollbar-thumb
+{
+    background: linear-gradient(#00bfff, #007bff);
+    border-radius: 10px;
+}
+/* Input focus glow stronger */
+input:focus, select:focus
+{
+    box-shadow: 0 0 20px rgba(0, 191, 255, 0.6);
+}
+/* Toast smoother */
+.toast
+{
+    backdrop-filter: blur(15px);
+    letter-spacing: 0.5px;
+}
+/* Subtle page background animation */
+body::before
+{
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(0,191,255,0.08), transparent 70%);
+    animation: moveBg 20s linear infinite;
+    z-index: -1;
+}
+@keyframes moveBg
+{
+    from { transform: translate(0,0); }
+    to { transform: translate(-25%, -25%); }
+}
+/* =========================================
+   EXTRA ADD-ON (APPEND ONLY) — MORE ATTRACTIVE UI
+   (No existing code changed)
+========================================= */
+
+/* 1) Slight glass look for calendar days (keeps your colors, adds depth) */
+.day {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+/* 2) Make events look more “pill” style and clean */
+.event {
+    border-radius: 10px;
+    padding: 6px 10px;
+    line-height: 1.2;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+}
+
+/* Keep holiday readable on red Sundays too */
+.calendar > .day:nth-child(7n + 1) .event.holiday {
+    background: rgba(255, 255, 255, 0.95);
+    color: #cc0000;
+    font-weight: 800;
+}
+
+/* Make user events slightly glossy */
+.event.user-event {
+    background-image: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(0,0,0,0.05));
+    border: 1px solid rgba(255,255,255,0.25);
+}
+
+/* 3) Improve “Today” day more premium */
+.day.today {
+    outline: 3px solid rgba(255, 215, 0, 0.45);
+    outline-offset: 2px;
+}
+
+/* 4) Sidebar items glow effect */
+.sidebar li.active {
+    position: relative;
+}
+.sidebar li.active::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(0,191,255,0.55), rgba(0,255,204,0.35));
+    filter: blur(12px);
+    opacity: 0.7;
+    z-index: -1;
+}
+
+/* 5) Better input + select look */
+input, select {
+    border: 1px solid rgba(0, 191, 255, 0.35);
+}
+input:hover, select:hover {
+    border-color: rgba(0, 191, 255, 0.65);
+}
+
+/* 6) Reminder cards: stronger glass + subtle gradient */
+.reminder-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06));
+    border: 1px solid rgba(255,255,255,0.22);
+}
+.reminder-card:hover {
+    transform: translateY(-6px);
+}
+
+/* 7) Buttons: add glossy highlight */
+button {
+    position: relative;
+}
+button::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    right: 2px;
+    height: 45%;
+    border-radius: 7px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.35), rgba(255,255,255,0));
+    pointer-events: none;
+    opacity: 0.85;
+}
+/* 8) Make modals more premium */
+.modal-content {
+    background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.07));
+    border: 1px solid rgba(0,191,255,0.55);
+}
+/* 9) Improve toast look */
+.toast {
+    border-left-width: 6px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+}
+/* 10) Reduce glow in light-mode for cleaner look */
+body.light-mode .event {
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+body.light-mode .reminder-card:hover {
+    box-shadow: 0 12px 30px rgba(0,0,0,0.10);
+}
+/* =========================================================
+   APPEND ONLY — PREMIUM POLISH (DARK + LIGHT)
+   (Does NOT modify your existing rules; only adds on)
+========================================================= */
+
+/* ---------- GLOBAL SMOOTHING ---------- */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.main-layout {
+    scroll-behavior: smooth;
+}
+
+/* ---------- CALENDAR: MORE PREMIUM DAYS ---------- */
+.calendar .day {
+    position: relative;
+    overflow: hidden;
+}
+
+/* subtle glossy highlight */
+.calendar .day::before {
+    content: "";
+    position: absolute;
+    top: -30%;
+    left: -40%;
+    width: 140%;
+    height: 80%;
+    background: radial-gradient(circle, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0) 65%);
+    transform: rotate(-10deg);
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+/* better spacing for events inside day blocks */
+.calendar .day .event {
+    margin-top: 8px;
+}
+
+/* ---------- SUNDAY: EXTRA BOLD LOOK (KEEP RED) ---------- */
+.calendar > .day:nth-child(7n + 1) {
+    box-shadow: 0 10px 28px rgba(255, 51, 51, 0.35) !important;
+}
+
+.calendar > .day:nth-child(7n + 1)::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(255, 51, 51, 0.55), rgba(255, 120, 120, 0.25));
+    filter: blur(12px);
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* make holiday event readable on red background */
+.calendar > .day:nth-child(7n + 1) .event.holiday {
+    background: rgba(255, 255, 255, 0.95);
+    color: #b80000;
+    font-weight: 900;
+}
+
+/* ---------- EVENTS: “PILL” STYLE + PREMIUM SHADOW ---------- */
+.event {
+    border-radius: 12px;
+    padding: 7px 10px;
+    letter-spacing: 0.2px;
+    box-shadow: 0 10px 22px rgba(0,0,0,0.18);
+    border: 1px solid rgba(255,255,255,0.18);
+}
+
+.event.user-event {
+    background-image: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(0,0,0,0.06));
+}
+
+/* priority events get a bit more depth */
+.event.prio-high,
+.event.prio-med,
+.event.prio-low {
+    box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+}
+
+/* ---------- SIDEBAR: A LITTLE MORE “GLASS” ---------- */
+.sidebar {
+    border-right: 1px solid rgba(0,191,255,0.25);
+}
+
+.sidebar li.active {
+    position: relative;
+}
+
+.sidebar li.active::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(0,191,255,0.55), rgba(0,255,204,0.35));
+    filter: blur(14px);
+    opacity: 0.7;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ---------- INPUTS: CLEANER PREMIUM LOOK ---------- */
+input, select {
+    border: 1px solid rgba(0, 191, 255, 0.35);
+}
+
+input:hover, select:hover {
+    border-color: rgba(0, 191, 255, 0.65);
+}
+
+/* ---------- REMINDER CARDS: MORE PREMIUM GLASS ---------- */
+.reminder-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.06));
+    border: 1px solid rgba(255,255,255,0.22);
+    box-shadow: 0 14px 40px rgba(0,0,0,0.22);
+}
+
+.reminder-card:hover {
+    transform: translateY(-7px);
+}
+
+/* ---------- BUTTONS: GLOSS + BETTER DEPTH ---------- */
+button {
+    position: relative;
+    overflow: hidden;
+}
+button::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    right: 2px;
+    height: 48%;
+    border-radius: 7px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.35), rgba(255,255,255,0));
+    opacity: 0.85;
+    pointer-events: none;
+}
+/* ---------- MODAL: MORE PREMIUM ---------- */
+.modal-content {
+    background: linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.07));
+    border: 1px solid rgba(0,191,255,0.55);
+    box-shadow: 0 18px 70px rgba(0,0,0,0.55);
+}
+/* ---------- TOAST: CLEANER ---------- */
+.toast {
+    border-left-width: 6px;
+    box-shadow: 0 14px 45px rgba(0,0,0,0.35);
+}
+/* =========================================================
+   LIGHT MODE TUNING (Only applies when body.light-mode is ON)
+========================================================= */
+body.light-mode .calendar .day::before {
+    opacity: 0.18;
+}
+body.light-mode .event {
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    border: 1px solid rgba(0,0,0,0.06);
+}
+body.light-mode .reminder-card {
+    box-shadow: 0 14px 35px rgba(0,0,0,0.10);
+}
+body.light-mode .modal-content {
+    box-shadow: 0 18px 60px rgba(0,0,0,0.18);
+}
+body.light-mode .calendar > .day:nth-child(7n + 1) {
+    box-shadow: 0 10px 26px rgba(255, 51, 51, 0.18) !important;
+}

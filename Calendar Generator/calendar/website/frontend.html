@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calendar Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<!-- TOAST NOTIFICATIONS CONTAINER -->
+<div id="toast-container"></div>
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>Menu</h2>
+    <ul>
+        <li onclick="showPage('home', this)" class="active">🏠 Home</li>
+        <li onclick="showPage('calendarPage', this)">📅 Calendar</li>
+        <li onclick="showPage('reminders', this)">⏰ Reminders</li>
+        <li onclick="showPage('settings', this)">⚙️ Settings</li>
+    </ul>
+</div>
+<div class="main-layout">
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <!-- Smart Greeting & Live Clock -->
+        <h1 id="greeting">✨ Welcome</h1>
+        <div id="live-clock" class="live-clock">12:00:00 AM</div>
+        <div class="stats-container">
+            <div class="stat-box">
+                <h3>Total Events</h3>
+                <p id="stat-total">0</p>
+            </div>
+            <div class="stat-box">
+                <h3>This Month</h3>
+                <p id="stat-month">0</p>
+            </div>
+        </div>
+        <div class="dashboard">
+            <h3>📌 Upcoming Soon</h3>
+            <div id="upcomingEvents"></div>
+        </div>
+    </div>
+    <!-- CALENDAR -->
+    <div id="calendarPage" class="page">
+        <h1>📅 Calendar</h1>
+        <div class="controls">
+            <button class="today-btn" onclick="goToToday()">TODAY</button>
+            <button onclick="prevMonth()">⬅</button>
+            <select id="monthSelect"></select>
+            <select id="yearSelect"></select>
+            <button onclick="selectMonth()">SELECT</button>
+            <button onclick="nextMonth()">➡</button>
+        </div>
+        <div id="calendar" class="calendar"></div>
+    </div>
+    <!-- REMINDERS LIST -->
+    <div id="reminders" class="page">
+        <h2>⏰ Reminder List</h2>
+        <input type="text" id="searchBox" class="search-bar" onkeyup="filterReminders()" placeholder="🔍 Search reminders...">
+        <div id="chat"></div>
+    </div>
+    <!-- SETTINGS -->
+    <div id="settings" class="page">
+        <h2>⚙️ Settings</h2>
+        <div class="settings-container">
+            <div class="setting-item">
+                <label>Theme:</label>
+                <select id="themeSelect" onchange="previewTheme(this.value)">
+                    <option value="light">Light</option>
+                    <option value="dark" selected>Dark</option>
+                </select>
+            </div>
+            <div class="setting-item">
+                <label>Notification Sound:</label>
+                <input type="checkbox" id="soundToggle" checked> Enabled
+            </div>
+            <div class="setting-item">
+                <label>Desktop Notifications (OS):</label>
+                <button class="settings-btn" style="margin-top: 5px; padding: 8px; width: auto;" onclick="requestOSPermissions()">Allow OS Alerts</button>
+            </div>
+            <div class="setting-item">
+                <label>Auto-save Reminders:</label>
+                <input type="checkbox" id="autosaveToggle" checked> Enabled
+            </div>      
+            <button class="settings-btn" style="margin-top: 25px;" onclick="saveSettings()">SAVE ALL CHANGES</button>
+        </div>
+    </div>
+</div>
+<!-- FLOATING QUICK-ADD BUTTON -->
+<button class="fab" onclick="openAddModal()">+</button>
+<!-- ADD REMINDER MODAL -->
+<div id="addModal" class="modal-overlay">
+    <div class="modal-content">
+        <h2 style="margin-top: 0; margin-bottom: 10px;">➕ Add Reminder</h2>
+        <input type="datetime-local" id="addDatetime" style="width: 90%;">
+        <input type="text" id="addMessage" placeholder="Reminder Message..." style="width: 90%;">
+        <select id="addPriority" style="width: 90%;">
+            <option value="🟢">🟢 Low Priority</option>
+            <option value="🟡" selected>🟡 Medium Priority</option>
+            <option value="🔴">🔴 High Priority</option>
+        </select>
+        <!-- Repeat Yearly Checkbox -->
+        <div style="display: flex; align-items: center; width: 90%; gap: 10px; margin-top: 5px;">
+            <input type="checkbox" id="addYearly" style="width: 20px; height: 20px; margin: 0; cursor: pointer;">
+            <label for="addYearly" style="font-weight: 600; cursor: pointer;">🔄 Repeat Every Year</label>
+        </div>
+
+        <div class="modal-buttons">
+            <button class="edit-btn" onclick="addReminder()">ADD</button>
+            <button class="delete-btn" onclick="closeAddModal()">CANCEL</button>
+        </div>
+    </div>
+</div>
+<!-- EDIT MODAL -->
+<div id="editModal" class="modal-overlay">
+    <div class="modal-content">
+        <h2 style="margin-top: 0; margin-bottom: 10px;">✏️ Edit Reminder</h2>
+        <input type="hidden" id="editId">
+        <input type="datetime-local" id="editDatetime" style="width: 90%;">
+        <input type="text" id="editMessage" placeholder="Reminder Message..." style="width: 90%;">
+        <!-- Repeat Yearly Checkbox -->
+        <div style="display: flex; align-items: center; width: 90%; gap: 10px; margin-top: 5px;">
+            <input type="checkbox" id="editYearly" style="width: 20px; height: 20px; margin: 0; cursor: pointer;">
+            <label for="editYearly" style="font-weight: 600; cursor: pointer;">🔄 Repeat Every Year</label>
+        </div>
+        <div class="modal-buttons">
+            <button class="edit-btn" onclick="saveEdit()">SAVE</button>
+            <button class="delete-btn" onclick="closeEditModal()">CANCEL</button>
+        </div>
+    </div>
+</div>
+<!-- ALARM POPUP -->
+<div id="alarmPopup" class="alarm-popup" data-current-msg="">
+    <h2 id="alarmText"></h2>
+    <div style="display: flex; gap: 15px; justify-content: center; margin-top: 20px;">
+        <button onclick="stopAlarm()" class="stop-btn">🛑 STOP</button>
+        <button onclick="snoozeAlarm()" class="snooze-btn">💤 SNOOZE (5m)</button>
+    </div>
+</div>
+<audio id="alarmSound" loop>
+    <source src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg">
+</audio>
+<!-- =========================
+     EXTRA FEATURES (APPEND ONLY)
+========================= -->
+<!-- BACK TO TOP BUTTON -->
+<button id="backToTopBtn" title="Back to top" style="
+    position: fixed;
+    bottom: 120px;
+    right: 40px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: none;
+    z-index: 1200;
+    font-size: 20px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #00bfff 0%, #007bff 100%);
+    color: white;
+    box-shadow: 0 10px 25px rgba(0, 191, 255, 0.35);
+">↑</button>
+<!-- CONFIRM DELETE MODAL -->
+<div id="confirmDeleteModal" class="modal-overlay" style="display:none;">
+  <div class="modal-content">
+    <h2 style="margin-top:0;">🗑 Confirm Delete</h2>
+    <p style="margin:0 0 10px 0; opacity:0.9;">Are you sure you want to delete this reminder?</p>
+    <div class="modal-buttons">
+      <button class="delete-btn" id="confirmDeleteYesBtn">DELETE</button>
+      <button class="edit-btn" id="confirmDeleteNoBtn">CANCEL</button>
+    </div>
+  </div>
+</div> 
+<script>
+// Standard Google Calendar-style Default Events
+// Default events
+const defaultEvents = [
+    {month:1, day:1, time:"12:00", message:"🎉 New Year", img:"{{ url_for('static', filename='newyear.png') }}"},
+    {month:1, day:3, time:"12:00", message:"Hazarat Ali's Birthday"},
+    {month:1, day:14, time:"12:00", message:"Makar Sankranti"},
+    {month:1, day:14, time:"12:00", message:"Pongal", img:"{{ url_for('static', filename='pongal.png') }}"},
+    {month:1, day:23, time:"12:00", message:"Vasant Panchami"},
+    {month:1, day:26, time:"12:00", message:"🇮🇳 Republic Day", img:"{{ url_for('static', filename='india1.png') }}"},
+    {month:2, day:1, time:"12:00", message:"Guru Ravidas Jayanti"},
+    {month:2, day:14, time:"12:00", message:"Maharishi Dayanand Saraswati Jayanti"},
+    {month:2, day:15, time:"12:00", message:"Maha Shivaratri"},
+    {month:2, day:19, time:"12:00", message:"Ramadan Start"},
+    {month:2, day:19, time:"12:00", message:"Shivaji Jayanti"},
+    {month:3, day:3, time:"12:00", message:"Holika Dahana"},
+    {month:3, day:4, time:"12:00", message:"Holi", img:"{{ url_for('static', filename='Holi.png') }}"},
+    {month:3, day:19, time:"12:00", message:"Gudi Padwa"},
+    {month:3, day:19, time:"12:00", message:"Ugadi"},
+    {month:3, day:20, time:"12:00", message:"Jamat UI-Vida"},
+    {month:3, day:2, time:"12:00", message:"Ramzan Id"},
+    {month:3, day:26, time:"12:00", message:"Rama Navami", img:"{{ url_for('static', filename='ram.png') }}"},
+    {month:3, day:31, time:"12:00", message:"Mahavir Jayanti"},
+    {month:4, day:1, time:"12:00", message:"April Fool"},
+    {month:4, day:3, time:"12:00", message:"Good Friday"},
+    {month:4, day:5, time:"12:00", message:"Easter Day"},
+    {month:4, day:14, time:"12:00", message:"Ambedkar Jayanti"},
+    {month:4, day:14, time:"12:00", message:"Mesadi"},
+    {month:4, day:14, time:"12:00", message:"Vaisakhi"},
+    {month:4, day:15, time:"12:00", message:"Bahag Bihu"},
+    {month:5, day:1, time:"12:00", message:"Buddha Purima"},
+    {month:5, day:9, time:"12:00", message:"Birthday of Rabindranath"},
+    {month:5, day:27, time:"12:00", message:"Bakrid"},
+    {month:6, day:26, time:"12:00", message:"Muharram/Ashura"},
+    {month:7, day:16, time:"12:00", message:"Rath Yatra"},
+    {month:8, day:15, time:"12:00", message:"🇮🇳 Independence Day"},
+    {month:8, day:26, time:"12:00", message:"Milad un-Nabi"},
+    {month:8, day:26, time:"12:00", message:"Onam"},
+    {month:8, day:28, time:"12:00", message:"Raksha Bandhan"},
+    {month:9, day:4, time:"12:00", message:"Janmashtami"},
+    {month:9, day:14, time:"12:00", message:"Vinayaga Chaturthi", img:"{{ url_for('static', filename='chaturthi.png') }}"},
+    {month:10, day:2, time:"12:00", message:"🕊 Gandhi Jayanti", img:"{{ url_for('static', filename='gandhi.png') }}"},
+    {month:10, day:11, time:"12:00", message:"First Day of Sharad Navratri"},
+    {month:10, day:17, time:"12:00", message:"First Day of Durga Puja Festivities"},
+    {month:10, day:18, time:"12:00", message:"Maha Saptami"},
+    {month:10, day:19, time:"12:00", message:"Maha Ashtami"},
+    {month:10, day:20, time:"12:00", message:"Dussehra"},
+    {month:10, day:26, time:"12:00", message:"Maharishi Valmiki Jayanti"},
+    {month:10, day:29, time:"12:00", message:"Karaka Chaturthi"},
+    {month:11, day:8, time:"12:00", message:"Diwali/Deepavali", img:"{{ url_for('static', filename='diwali.png') }}"},
+    {month:11, day:9, time:"12:00", message:"Govardhan Puja"},
+    {month:11, day:11, time:"12:00", message:"Bhai Duj"},
+    {month:11, day:15, time:"12:00", message:"Chhat Puja"},
+    {month:11, day:24, time:"12:00", message:"Guru Nanak Jayanti"},
+    {month:12, day:23, time:"12:00", message:"Hazarat Ali's Birthday"},
+    {month:12, day:24, time:"12:00", message:"Christmas Eve"},
+    {month:12, day:25, time:"12:00", message:"🎄 Christmas",img:"{{ url_for('static', filename='christmas.png') }}"},
+];
+let currentDate = new Date();
+let remindersCache = [];
+let alarmActive = false;
+let acknowledgedAlarms = new Set();
+let currentAlarmId = null;
+let snoozedAlarms = {}; 
+// ---------- LIVE CLOCK & GREETING ----------
+function updateClock() {
+    let now = new Date();
+    let h = now.getHours();
+    let m = now.getMinutes().toString().padStart(2, '0');
+    let s = now.getSeconds().toString().padStart(2, '0');
+    let ampm = h >= 12 ? 'PM' : 'AM';
+    let displayH = h % 12 || 12;
+    document.getElementById('live-clock').innerText = `${displayH}:${m}:${s} ${ampm}`;
+    let greeting = "Good Evening 🌙";
+    if(h < 12) greeting = "Good Morning ☀️";
+    else if(h < 18) greeting = "Good Afternoon ☕";
+    document.getElementById('greeting').innerText = greeting;
+}
+setInterval(updateClock, 1000);
+updateClock();
+// ---------- TOAST NOTIFICATIONS ----------
+function showToast(message, type = "success") {
+    const container = document.getElementById("toast-container");
+    const toast = document.createElement("div");
+    toast.className = `toast ${type}`;
+    let icon = type === "success" ? "✅ " : type === "error" ? "❌ " : "ℹ️ ";
+    toast.innerText = icon + message;
+    container.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+function requestOSPermissions() {
+    if ("Notification" in window) {
+        Notification.requestPermission().then(permission => {
+            if (permission === "granted") showToast("Desktop Notifications enabled!");
+            else showToast("Permission denied for OS alerts.", "error");
+        });
+    }
+}
+// ---------- GOOGLE CALENDAR EXPORT ----------
+function addToGoogleCalendar(title, datetime) {
+    let cleanTitle = title.replace(/🔴 |🟡 |🟢 | 🔄/g, ""); 
+    let d = new Date(datetime);
+    let start = d.toISOString().replace(/-|:|\.\d\d\d/g, "");
+    let endObj = new Date(d.getTime() + (60 * 60 * 1000));
+    let end = endObj.toISOString().replace(/-|:|\.\d\d\d/g, "");
+    let url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(cleanTitle)}&dates=${start}/${end}`;
+    window.open(url, '_blank');
+    showToast("Opening Google Calendar...", "info");
+}
+// ---------- SETTINGS LOGIC ----------
+function loadSettings() {
+    let theme = localStorage.getItem('theme') || 'dark';
+    let soundEnabled = localStorage.getItem('sound') !== 'false';
+    let autosaveEnabled = localStorage.getItem('autosave') !== 'false';
+    document.getElementById('themeSelect').value = theme;
+    document.getElementById('soundToggle').checked = soundEnabled;
+    document.getElementById('autosaveToggle').checked = autosaveEnabled;
+    previewTheme(theme);
+}
+function saveSettings() {
+    localStorage.setItem('theme', document.getElementById('themeSelect').value);
+    localStorage.setItem('sound', document.getElementById('soundToggle').checked);
+    localStorage.setItem('autosave', document.getElementById('autosaveToggle').checked);
+    showToast("Settings saved successfully!");
+}
+function previewTheme(theme) {
+    if (theme === "light") document.body.classList.add("light-mode");
+    else document.body.classList.remove("light-mode");
+}
+// ---------- PAGE SWITCH ----------
+function showPage(page, element){
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById(page).classList.add("active");
+    if(element) {
+        document.querySelectorAll(".sidebar li").forEach(li => li.classList.remove("active"));
+        element.classList.add("active");
+    }
+}
+// ---------- MONTH / CALENDAR LOGIC ----------
+const months = ["January","February","March","April","May","June",
+"July","August","September","October","November","December"];
+months.forEach((m,i)=> document.getElementById('monthSelect').innerHTML += `<option value="${i}">${m}</option>`);
+const yearSelect = document.getElementById('yearSelect');
+for(let y=2000;y<=2100;y++) {
+    yearSelect.innerHTML += `<option value="${y}">${y}</option>`;
+}
+function formatDate(y,m,d){ return `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`; }
+function goToToday() { currentDate = new Date(); generateCalendar(); showToast("Jumped to Today", "info"); }
+function generateCalendar() {
+    const calendar = document.getElementById('calendar');
+    calendar.innerHTML="";
+    let year = currentDate.getFullYear();
+    let month = currentDate.getMonth(); 
+    document.getElementById('monthSelect').value = month;
+    document.getElementById('yearSelect').value = year;
+    let firstDay = new Date(year, month, 1).getDay();
+    let lastDate = new Date(year, month + 1, 0).getDate();
+    const days = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+    days.forEach(d=> calendar.innerHTML += `<div class="header">${d}</div>`);
+    for(let i=0; i<firstDay; i++) calendar.innerHTML += `<div></div>`;
+    let todayStr = formatDate(new Date().getFullYear(), new Date().getMonth() + 1, new Date().getDate());
+    for(let d=1; d<=lastDate; d++){
+        let dateStr = formatDate(year, month + 1, d);
+        let holidays = defaultEvents.filter(e => e.month === (month + 1) && e.day === d);
+        let events = remindersCache.filter(r => {
+            if (r.message.includes("🔄")) {
+                return r.datetime.substring(5, 10) === dateStr.substring(5, 10);
+            }
+            return r.datetime.startsWith(dateStr);
+        });
+        let eventHTML = "";
+        let bgStyle = "";
+        holidays.forEach(h => {
+            if(h.img && bgStyle === "") bgStyle = `style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('${h.img}'); background-size: cover; background-position: center;"`;
+            eventHTML += `<div class="event holiday">${h.message}</div>`;
+        });
+        events.forEach(e => {
+            let colorClass = "user-event";
+            if(e.message.startsWith("🔴")) colorClass += " prio-high";
+            else if(e.message.startsWith("🟡")) colorClass += " prio-med";
+            else if(e.message.startsWith("🟢")) colorClass += " prio-low";
+            eventHTML += `<div class="event ${colorClass}">${e.message}</div>`;
+        });
+        let isToday = dateStr === todayStr ? "today" : "";        
+        calendar.innerHTML += `
+        <div class="day ${isToday}" ${bgStyle} onclick="openAddModalForDate(${d})">
+            <div style="text-shadow: 2px 2px 5px rgba(0,0,0,0.9); font-size: 20px; color: white;">${d}</div>
+            ${eventHTML}
+        </div>`;
+    }
+}
+function prevMonth(){ currentDate.setMonth(currentDate.getMonth()-1); generateCalendar(); }
+function nextMonth(){ currentDate.setMonth(currentDate.getMonth()+1); generateCalendar(); }
+function selectMonth(){ currentDate = new Date(document.getElementById('yearSelect').value, document.getElementById('monthSelect').value, 1); generateCalendar(); }
+function openAddModalForDate(day) { 
+    let y = currentDate.getFullYear(); 
+    let m = currentDate.getMonth() + 1; 
+    document.getElementById('addDatetime').value = `${y}-${String(m).padStart(2,'0')}-${String(day).padStart(2,'0')}T12:00`; 
+    openAddModal();
+}
+// ---------- ADD / EDIT / DELETE LOGIC ----------
+function openAddModal() { document.getElementById('addModal').style.display = 'flex'; }
+function closeAddModal() { document.getElementById('addModal').style.display = 'none'; }
+function addReminder() {
+    let dt = document.getElementById('addDatetime').value;
+    let msgText = document.getElementById('addMessage').value;
+    let priority = document.getElementById('addPriority').value;
+    let isYearly = document.getElementById('addYearly').checked;
+    if(!dt || !msgText) return showToast("Please select a date and type a message!", "error");
+    let fullMsg = priority + " " + msgText;
+    if (isYearly) fullMsg += " 🔄"; 
+    fetch("/add",{ method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({datetime: dt, message: fullMsg}) })
+    .then(()=> {
+        document.getElementById('addDatetime').value = ""; 
+        document.getElementById('addMessage').value = "";
+        document.getElementById('addYearly').checked = false; 
+        closeAddModal();
+        showToast("Reminder Added Successfully!"); 
+        loadReminders();
+    });
+}
+function deleteReminder(id){ fetch("/delete/"+id,{method:"DELETE"}).then(()=> { showToast("Reminder Deleted", "info"); loadReminders(); }); }
+function openEditModal(id, datetime, message) {
+    document.getElementById('editId').value = id;
+    document.getElementById('editDatetime').value = datetime;
+    let isYearly = message.includes("🔄");
+    document.getElementById('editYearly').checked = isYearly;
+    let cleanMsg = message.replace(/ 🔄|🔄/g, "").trim();
+    document.getElementById('editMessage').value = cleanMsg;
+    document.getElementById('editModal').style.display = 'flex';
+}
+function closeEditModal() { document.getElementById('editModal').style.display = 'none'; }
+function saveEdit() {
+    let id = document.getElementById('editId').value;
+    let dt = document.getElementById('editDatetime').value;
+    let msg = document.getElementById('editMessage').value;
+    let isYearly = document.getElementById('editYearly').checked;
+    if(!dt || !msg) return showToast("Please ensure both fields are filled out!", "error");
+    if(isYearly && !msg.includes('🔄')) msg += " 🔄";
+    fetch("/edit/" + id, { method: "PUT", headers: {"Content-Type": "application/json"}, body: JSON.stringify({datetime: dt, message: msg}) })
+    .then(() => { closeEditModal(); showToast("Reminder Updated Successfully!"); loadReminders(); });
+}
+function filterReminders() {
+    let query = document.getElementById('searchBox').value.toLowerCase();
+    let cards = document.querySelectorAll('.reminder-card');
+    cards.forEach(card => {
+        let text = card.querySelector('.msg').innerText.toLowerCase();
+        if(text.includes(query)) card.style.display = 'flex';
+        else card.style.display = 'none';
+    });
+}
+function getCountdownText(eventDateObj) {
+    let now = new Date();
+    let diff = eventDateObj - now;
+    if (diff <= 0) return "Started";
+    let days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    let hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    let mins = Math.floor((diff / 1000 / 60) % 60);
+    if (days > 0) return `In ${days}d ${hours}h`;
+    if (hours > 0) return `In ${hours}h ${mins}m`;
+    return `In ${mins}m`;
+}
+// ---------- DASHBOARD & LIST RENDER ----------
+function loadReminders(){
+    fetch("/get").then(res=>res.json()).then(data=>{
+        remindersCache = data;
+        let chat = document.getElementById("chat");
+        chat.innerHTML="";
+        document.getElementById("stat-total").innerText = data.length;
+        let currM = new Date().getMonth(); let currY = new Date().getFullYear();
+        let thisMonthCount = data.filter(r => { let d = new Date(r.datetime); return d.getMonth() === currM && d.getFullYear() === currY; }).length;
+        document.getElementById("stat-month").innerText = thisMonthCount;
+        let displayData = data.map(r => {
+            let nextOcc = new Date(r.datetime);
+            let isYearlyEvent = r.message.includes("🔄");
+            if (isYearlyEvent) {
+                let now = new Date();
+                nextOcc.setFullYear(now.getFullYear());
+                if (nextOcc < now && (now - nextOcc) > 86400000) {
+                    nextOcc.setFullYear(now.getFullYear() + 1);
+                }
+            }
+            return { ...r, nextOccurrence: nextOcc, isYearly: isYearlyEvent };
+        });
+        displayData.sort((a,b)=> a.nextOccurrence - b.nextOccurrence);
+        displayData.forEach((r)=>{
+            let d = r.nextOccurrence;
+            let timeString = d.toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
+            if (r.isYearly) timeString += " (Repeats Yearly)";
+            // FIX: Ensure datetime-local receives a perfect format with 'T'
+            let exactDt = r.datetime.replace(' ', 'T').substring(0, 16); 
+            // FIX: Escape double quotes to prevent breaking the Edit button onclick handler
+            let escMsg = r.message.replace(/'/g, "\\'").replace(/"/g, "&quot;"); 
+            let originalYear = new Date(r.datetime).getFullYear(); 
+            let borderClass = "";
+            if(r.message.startsWith("🔴")) borderClass = "border-high";
+            else if(r.message.startsWith("🟡")) borderClass = "border-med";
+            else if(r.message.startsWith("🟢")) borderClass = "border-low";
+            chat.innerHTML += `
+            <div class="reminder-card ${borderClass}" data-year="${originalYear}" data-yearly="${r.isYearly}">
+                <div class="reminder-info">
+                    <div class="msg">${r.message}</div>
+                    <div class="time">🕒 ${timeString}</div>
+                </div>
+                <div class="card-buttons">
+                    <button class="gcal-btn" onclick="addToGoogleCalendar('${escMsg}', '${r.nextOccurrence.toISOString()}')">📅 G-Cal</button>
+                    <button class="edit-btn" onclick="openEditModal(${r.id}, '${exactDt}', '${escMsg}')">✏️ Edit</button>
+                    <button class="delete-btn" onclick="deleteReminder(${r.id})">🗑 Delete</button>
+                </div>
+            </div>`;
+        });
+        filterReminders();
+        let upcomingDiv = document.getElementById("upcomingEvents");
+        upcomingDiv.innerHTML = "";
+        let now = new Date();
+        let upcoming = displayData.filter(r => r.nextOccurrence >= now).slice(0, 3);
+        if (upcoming.length === 0) upcomingDiv.innerHTML = "<p style='opacity:0.7;'>No upcoming events. You are all caught up!</p>";
+        else {
+            upcoming.forEach(r => {
+                let dObj = r.nextOccurrence;
+                let dStr = dObj.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute:'2-digit' });
+                let countdown = getCountdownText(dObj);
+                upcomingDiv.innerHTML += `<div class="upcoming-card"><div><div class="upcoming-msg">${r.message}</div><div class="upcoming-time">${dStr}</div></div><div class="countdown-pill">⏳ ${countdown}</div></div>`;
+            });
+        }
+        generateCalendar();
+    });
+}
+// ---------- SNOOZE & ALARM ----------
+function checkAlarm(){
+    let now = new Date();
+    remindersCache.forEach(r=>{
+        let t = new Date(r.datetime);
+        if (r.message.includes("🔄")) {
+            t.setFullYear(now.getFullYear());
+        }
+        let reminderId = "reminder_" + r.id + "_" + t.getFullYear();
+        let timeDiff = now - t; 
+        if (timeDiff >= 0 && timeDiff < 60000 && !alarmActive && !acknowledgedAlarms.has(reminderId)) triggerAlarm(r.message, reminderId);
+    });
+    let cMonth = now.getMonth() + 1, cDay = now.getDate(), cHour = now.getHours(), cMin = now.getMinutes();
+    defaultEvents.forEach((h, index) => {
+        let [hHour, hMin] = h.time.split(':').map(Number);
+        let holidayId = "holiday_" + index;
+        if(h.month === cMonth && h.day === cDay && hHour === cHour && hMin === cMin && !alarmActive && !acknowledgedAlarms.has(holidayId)) triggerAlarm(h.message, holidayId);
+    });
+    for (const [id, snoozeData] of Object.entries(snoozedAlarms)) {
+        if (now.getTime() >= snoozeData.time && !alarmActive && !acknowledgedAlarms.has(id)) {
+            triggerAlarm(snoozeData.msg, id); 
+            delete snoozedAlarms[id]; 
+        }
+    }
+}
+function triggerAlarm(msg, id) {
+    alarmActive = true;
+    currentAlarmId = id; 
+    document.getElementById('alarmText').innerText = "⏰ " + msg;
+    document.getElementById('alarmPopup').dataset.currentMsg = msg; 
+    document.getElementById('alarmPopup').style.display = "flex";
+    if(document.getElementById('soundToggle').checked) document.getElementById('alarmSound').play();
+
+    if ("Notification" in window && Notification.permission === "granted") {
+        new Notification("Calendar Alarm ⏰", { body: msg, icon: "{{ url_for('static', filename='icon.png') }}" });
+    }
+}
+function stopAlarm() {
+    document.getElementById('alarmPopup').style.display = "none";
+    document.getElementById('alarmSound').pause();
+    alarmActive = false;
+    if(currentAlarmId !== null) { acknowledgedAlarms.add(currentAlarmId); currentAlarmId = null; }
+}
+function snoozeAlarm() {
+    document.getElementById('alarmPopup').style.display = "none";
+    document.getElementById('alarmSound').pause();
+    alarmActive = false;
+    if(currentAlarmId !== null) {
+        let msg = document.getElementById('alarmPopup').dataset.currentMsg;
+        snoozedAlarms[currentAlarmId] = { time: Date.now() + 300000, msg: msg }; 
+        currentAlarmId = null;
+    }
+    showToast("Alarm Snoozed for 5 minutes! 💤", "info");
+}
+loadSettings();
+loadReminders();
+setInterval(checkAlarm, 1000);
+</script>
+</body>
+</html>
